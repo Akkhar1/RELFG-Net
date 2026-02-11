@@ -1,0 +1,14 @@
+# Ignore datasets
+data/
+
+# Ignore training outputs
+results/
+checkpoints/
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore virtual environments
+venv/
+.env

@@ -1,0 +1,36 @@
+# ===============================
+# RELFG Training Configuration
+# ===============================
+
+# Use RELFG trainer/test
+train_proc: relfg
+test_proc: relfg
+
+# Parameter groups (fine-tuning)
+prams_group: ['ftlayer', 'freshlayer']
+lr_group: [0.001, 0.01]
+
+# LR schedule
+lrstep: [80, 150, 180]
+lrgamma: 0.1
+lrscheduler: multisteplr
+
+# Loss
+criterion: CrossEntropyLoss
+reduction: none
+
+# Input settings
+warp: True
+
+# ---------------------------
+# SnapMix augmentation
+# ---------------------------
+mixmethod: snapmix
+prob: 1.0
+beta: 1.0
+
+# ---------------------------
+# Logging / reports
+# ---------------------------
+save_report: true
+report_every: 10

@@ -1,0 +1,68 @@
+# ===============================
+# RELFG-Net on CUB-200-2011
+# Strong baseline (ResNet50 + SnapMix + OCL + Graph)
+# ===============================
+
+# trainer/test entrypoints
+train_proc: relfg
+test_proc: relfg
+
+# dataset / input
+dataset: cub
+cropsize: 448
+batch_size: 16
+workers: 8
+
+# backbone
+netname: resnet50
+pretrained: 1
+
+# optimization
+criterion: CrossEntropyLoss
+reduction: none
+momentum: 0.9
+weight_decay: 0.0001
+
+# two-group finetune (backbone vs new layers)
+prams_group: ['ftlayer', 'freshlayer']
+lr_group: [0.001, 0.01]
+
+# schedule (CUB commonly benefits from longer training)
+epochs: 200
+lrscheduler: multisteplr
+lrstep: [80, 140, 180]
+lrgamma: 0.1
+
+# augmentation
+warp: False              # you already set warp False for cub in conf.py, keep consistent
+mixmethod: snapmix
+prob: 1.0
+beta: 1.0
+
+# ---------------------------
+# RELFG losses
+# ---------------------------
+ocl: true
+weight_cent: 0.001
+
+graph: true
+distmethod: eu          # eu is stable; kl can work but needs careful tuning
+tau: 2.0                # eu distance often likes 1.0~3.0; 2.0 is a good start
+eta: 0.05               # keep small to avoid overpowering CE
+
+# when to start RELFG regularization
+start_relfg: 1          # activates after epoch 1 (since epoch is 0-based in code)
+
+# enable GNN-refined class relations
+use_relfg: true
+relfg_topk: 10
+relfg_layers: 2
+relfg_dropout: 0.1
+relfg_hidden: 0         # 0 means use feat_dim
+
+# reproducibility
+seed: 0
+
+# optional reporting flags (if you use them)
+save_report: true
+report_every: 10
